@@ -35,16 +35,47 @@ a 0-indexed one)
 4. the index plus 1 of the remaining false values in **`b`** are the solution
 
 
-## Benchmark
+The 3 solutions have been implemented in [Scala](https://github.com/falvarezb/coding-challenges/tree/master/scala/src/main/scala/challenges/missingnumberarray) and [Python](https://github.com/falvarezb/coding-challenges/blob/master/python/missingnumberarray/mna_solution.py).
 
-The 3 solutions have been implemented in Scala and Python.
+
+## Benchmark
 
 ### Scala
 
-Test parameter: array of 10,000,000 elements with one element missing (5000001)
-Test framework: [Scalameter](https://scalameter.github.io)
+* Test parameter: array of 10,000,000 elements with one element missing (5000001)
+* Test framework: [Scalameter](https://scalameter.github.io)
 
 Given that solutions 1 and 3 accept as parameter `GenSeq[Int]`, we compared the results when passing a sequential array `Array[Int]` and a parallel one `ParArray[Int]`.
 
 **Note:** solution 2 only accepts sequential arrays as Scala parallel arrays do not have sorting methods. Although in the implementation, the array is sorted in parallel by using Java API (`util.Arrays.parallelSort(arr)`)
 
+
+```
+solution2: 31 ms
+
+solution1 with parallel array: 42 ms
+solution3 with parallel array: 18 ms
+
+solution1 with sequential array: 74 ms
+solution3 with sequential array: 377 ms
+```
+
+Therefore, 
+```
+solution3 (with parallel array) < solution2 < solution1 (with parallel array)
+```
+
+### Python
+
+* Test parameter: array of 10,000,000 elements with one element missing (5000001)
+* Test library: [timeit](https://docs.python.org/2/library/timeit.html)
+
+```
+solution1: 561 ms
+solution2: 1588 ms
+solution3: 1650 ms
+```
+
+In this case, solution1 is the winner.
+
+It's worth noting how Python results are 2 orders of magnitude higher than Scala ones.
