@@ -18,4 +18,4 @@ where `values` is either the different number of steps that can be taken at a ti
 
 The Scala implementations use a recursive algorithm. The recursive algorithm is easy to understand yet inefficient.
 
-[[images/staris_grap.jpg]]
+[[images/stairs_graph.jpg]]
